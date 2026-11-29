@@ -1,45 +1,30 @@
-# Client e-mail — Projet 49
+# 49 — Client e-mail
 
-Application complète écrite en français, inspirée du dépôt [CleverProgrammers/gmail-clone](https://github.com/CleverProgrammers/gmail-clone) mais avec un code original.
+Projet pédagogique n°49 réalisé en **PHP 8**.
 
 ## Démarrage
-
 ```powershell
-cd "C:\Users\hp Zbook 15 G5\Documents\99projet\49-client-email"
-node server.js
+.\start.ps1
+.\status.ps1
 ```
 
-Ouvre `http://localhost:6049`. Les données sont créées automatiquement dans `data/items.json` avec 5 exemples.
+Si le runtime est absent, `start.ps1` affiche la commande d'installation.
+Le serveur intégré de PHP suffit : aucune installation de Apache ou Nginx.
 
-## Structure
-
-```text
-49-client-email/
-├── README.md
-├── start.ps1 / status.ps1
-├── server.js
-├── src/
-│   ├── app.js
-│   ├── config/db.js
-│   ├── models/Item.js
-│   ├── controllers/itemController.js
-│   ├── routes/itemRoutes.js
-│   ├── middleware/errorMiddleware.js
-│   └── utils/seed.js
-├── public/ (index.html, style.css, app.js)
-└── docs/ (GUIDE, FICHES, RECONSTRUCTION, EXAMEN, CORRIGE, ORAL)
-```
-
-## API
-
-| Méthode | URL | Action |
-|---|---|---|
-| GET | `/api/client-email` | Lister (et `?q=` pour chercher) |
-| POST | `/api/client-email` | Créer |
-| PUT | `/api/client-email/:id` | Modifier |
-| DELETE | `/api/client-email/:id` | Supprimer |
-| GET | `/api/sante` | Vérification |
+## Routes
+| Méthode | URL | Rôle |
+| --- | --- | --- |
+| GET | `/api/sante` | État du service |
+| GET | `/api/items` | Liste des éléments |
+| POST | `/api/items` | Ajout d'un élément |
+| DELETE | `/api/items/{id}` | Suppression |
 
 ## Documentation
+- `docs/GUIDE.md` — guide ligne par ligne
+- `docs/FICHES.md` — fiches de révision
+- `docs/RECONSTRUCTION.md` — reconstruction pas à pas
+- `docs/EXAMEN.md` — examen noté /40
+- `docs/CORRIGE.md` — corrigé détaillé
+- `docs/ORAL.md` — questions d'oral
 
-Commence par `docs/FICHES.md`, puis `docs/GUIDE.md`. Passe `docs/EXAMEN.md` (noté /40) avant d'ouvrir `docs/CORRIGE.md`.
+Code original commenté en français. Aucune copie d'un dépôt externe.
